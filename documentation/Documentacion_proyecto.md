@@ -2,12 +2,12 @@
 
 ## Descripción
 
-Backend API construido con NestJS 12, TypeORM y SQL Server. Expone autenticación JWT y un CRUD de productos protegido.
+Backend API construido con NestJS 12, TypeORM y SQLite (vía sql.js). Expone autenticación JWT y un CRUD de productos protegido.
 
 ## Stack tecnológico
 
 - **Framework**: NestJS 12
-- **Base de datos**: SQL Server (mssql driver)
+- **Base de datos**: SQLite (sql.js)
 - **ORM**: TypeORM 1.x
 - **Autenticación**: JWT + Passport
 - **Hashing de contraseñas**: bcryptjs
@@ -54,14 +54,11 @@ src/
 Copia `.env.example` a `.env` y ajusta los valores:
 
 ```env
-DB_HOST=localhost
-DB_PORT=1433
-DB_USER=sa
-DB_PASS=TU_CONTRASEÑA
-DB_NAME=tarea_nest_next
 JWT_SECRET=clave_secreta_super_segura_2026
 PORT=3001
 ```
+
+La base de datos SQLite se almacena en el archivo `database.sqlite` (ignorado por git) y se genera automáticamente al iniciar la aplicación.
 
 ## Comandos de desarrollo
 
@@ -96,10 +93,10 @@ npm run test:e2e
 
 ### Autenticación
 
-| Método | Ruta | Descripción | Body |
-|--------|------|-------------|------|
-| POST | `/auth/register` | Registra un nuevo usuario | `{ "nombre": "string", "email": "string", "password": "string" }` |
-| POST | `/auth/login` | Inicia sesión y devuelve JWT | `{ "email": "string", "password": "string" }` |
+| Método | Ruta             | Descripción                  | Body                                                              |
+| ------ | ---------------- | ---------------------------- | ----------------------------------------------------------------- |
+| POST   | `/auth/register` | Registra un nuevo usuario    | `{ "nombre": "string", "email": "string", "password": "string" }` |
+| POST   | `/auth/login`    | Inicia sesión y devuelve JWT | `{ "email": "string", "password": "string" }`                     |
 
 **Respuesta exitosa de login/register:**
 
@@ -118,38 +115,38 @@ npm run test:e2e
 
 Todas las rutas requieren el header `Authorization: Bearer <access_token>`.
 
-| Método | Ruta | Descripción | Body |
-|--------|------|-------------|------|
-| POST | `/productos` | Crea un producto | `{ "codigo": "string", "nombre": "string", "descripcion": "string", "precio": number, "stock": number, "activo": boolean }` |
-| GET | `/productos` | Lista todos los productos | - |
-| GET | `/productos/:id` | Obtiene un producto por id | - |
-| PATCH | `/productos/:id` | Actualiza un producto | Campos parciales del create |
-| DELETE | `/productos/:id` | Elimina un producto | - |
+| Método | Ruta             | Descripción                | Body                                                                                                                        |
+| ------ | ---------------- | -------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
+| POST   | `/productos`     | Crea un producto           | `{ "codigo": "string", "nombre": "string", "descripcion": "string", "precio": number, "stock": number, "activo": boolean }` |
+| GET    | `/productos`     | Lista todos los productos  | -                                                                                                                           |
+| GET    | `/productos/:id` | Obtiene un producto por id | -                                                                                                                           |
+| PATCH  | `/productos/:id` | Actualiza un producto      | Campos parciales del create                                                                                                 |
+| DELETE | `/productos/:id` | Elimina un producto        | -                                                                                                                           |
 
 ## Entidades
 
 ### User
 
-| Campo | Tipo | Descripción |
-|-------|------|-------------|
-| id | int (PK) | Identificador autoincremental |
-| nombre | varchar | Nombre del usuario |
-| email | varchar (único) | Correo electrónico |
-| password | varchar | Contraseña hasheada con bcryptjs |
-| createdAt | datetime | Fecha de creación |
+| Campo     | Tipo SQLite  | Descripción                      |
+| --------- | ------------ | -------------------------------- |
+| id        | integer (PK) | Identificador autoincremental    |
+| nombre    | text         | Nombre del usuario               |
+| email     | text (único) | Correo electrónico               |
+| password  | text         | Contraseña hasheada con bcryptjs |
+| createdAt | text         | Fecha de creación (ISO 8601)     |
 
 ### Producto
 
-| Campo | Tipo | Descripción |
-|-------|------|-------------|
-| id | int (PK) | Identificador autoincremental |
-| codigo | varchar | Código del producto |
-| nombre | varchar | Nombre del producto |
-| descripcion | text | Descripción opcional |
-| precio | decimal(10,2) | Precio unitario |
-| stock | int | Cantidad en stock |
-| activo | boolean | Estado del producto (default true) |
-| createdAt | datetime | Fecha de creación |
+| Campo       | Tipo SQLite   | Descripción                     |
+| ----------- | ------------- | ------------------------------- |
+| id          | integer (PK)  | Identificador autoincremental   |
+| codigo      | text          | Código del producto             |
+| nombre      | text          | Nombre del producto             |
+| descripcion | text          | Descripción opcional            |
+| precio      | real          | Precio unitario                 |
+| stock       | integer       | Cantidad en stock               |
+| activo      | integer (0/1) | Estado del producto (default 1) |
+| createdAt   | text          | Fecha de creación (ISO 8601)    |
 
 ## Arquitectura
 

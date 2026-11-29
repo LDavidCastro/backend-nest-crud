@@ -11,18 +11,11 @@ import { ProductosModule } from './productos/productos.module';
   imports: [
     ConfigModule.forRoot({ isGlobal: true }),
     TypeOrmModule.forRoot({
-      type: 'mssql',
-      host: process.env.DB_HOST,
-      port: parseInt(process.env.DB_PORT ?? '1433', 10),
-      username: process.env.DB_USER,
-      password: process.env.DB_PASS,
-      database: process.env.DB_NAME,
+      type: 'sqljs',
+      location: 'database.sqlite',
+      autoSave: true,
       autoLoadEntities: true,
       synchronize: true,
-      options: {
-        encrypt: false,
-        trustServerCertificate: true,
-      },
     }),
     AuthModule,
     UsersModule,

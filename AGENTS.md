@@ -2,7 +2,7 @@
 
 ## Project shape
 
-- NestJS 12 API with SQL Server (TypeORM) and JWT auth. Entrypoints: `src/main.ts` (port from `PORT`, defaults to 3001) and `src/app.module.ts`.
+- NestJS 12 API with SQLite (sql.js + TypeORM) and JWT auth. Entrypoints: `src/main.ts` (port from `PORT`, defaults to 3001) and `src/app.module.ts`.
 - Domain modules live under `src/`: `users`, `auth`, `productos`. Each module owns its entities, DTOs, service, and controller.
 - Configuration comes from `.env`, loaded by `@nestjs/config`. `.env.example` is committed; `.env` is gitignored.
 
@@ -33,4 +33,4 @@
 
 - NestJS 12 packages are ESM-only. Node must be `>=20.19` or `>=22.12` so `require(esm)` works.
 - `start:prod` runs `node dist/main`, so `npm run build` is required first.
-- SQL Server connection expects `options: { encrypt: false, trustServerCertificate: true }` for local development.
+- SQLite database is stored in `database.sqlite` (gitignored), created automatically on startup via `synchronize: true`.
